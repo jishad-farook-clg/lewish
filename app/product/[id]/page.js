@@ -14,6 +14,10 @@ export async function generateStaticParams() {
   }));
 }
 
+import ImageGallery from "@/components/ImageGallery";
+
+// ... imports remain same ...
+
 export default async function ProductPage({ params }) {
   const { id } = await params;
   const product = getProductById(id);
@@ -22,8 +26,11 @@ export default async function ProductPage({ params }) {
     notFound();
   }
 
+  // Ensure images array is hydrated properly from single image if needed (though data migration handled this)
+  const images = product.images?.length > 0 ? product.images : [product.image];
+
   const whatsappMessage = `Hello I would like to order this dress: ${product.name}`;
-  const whatsappLink = `https://wa.me/971562663213?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappLink = `https://wa.me/919947587819?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <main>
@@ -31,16 +38,7 @@ export default async function ProductPage({ params }) {
       <div className={styles.container}>
         <div className={styles.wrapper}>
           <div className={styles.imageGallery}>
-            <div className={styles.mainImage}>
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                className={styles.img}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-            </div>
+             <ImageGallery images={images} name={product.name} />
           </div>
           <div className={styles.details}>
             <h1 className={styles.title}>{product.name}</h1>
