@@ -1,0 +1,101 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 2rem 4rem;
+    /* Top padding for fixed navbar */
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.mainImage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.img {
+    object-fit: cover;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.price {
+    font-size: 1.8rem;
+    color: var(--color-secondary);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-family: var(--font-playfair);
+}
+
+.description {
+    margin-bottom: 2.5rem;
+}
+
+.description h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.description p {
+    line-height: 1.6;
+}
+
+.sizes {
+    margin-bottom: 3rem;
+}
+
+.sizes h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.sizeGrid {
+    display: flex;
+    gap: 1rem;
+}
+
+.size {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.size:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.orderBtn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .container {
+        padding-top: 6rem;
+    }
+}

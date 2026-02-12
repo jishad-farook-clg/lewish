@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Burgundy Velvet Evening Gown",
+    "price": 1200,
+    "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=800&auto=format&fit=crop",
+    "description": "A luxurious velvet gown perfect for evening galas. Features a deep V-neck and a flowing skirt.",
+    "sizes": ["S", "M", "L"],
+    "category": "Gowns"
+  },
+  {
+    "id": 2,
+    "name": "Rose Gold Silk Slip Dress",
+    "price": 850,
+    "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop",
+    "description": "An elegant silk slip dress that drapes beautifully. Ideal for cocktail parties.",
+    "sizes": ["XS", "S", "M"],
+    "category": "Dresses"
+  },
+  {
+    "id": 3,
+    "name": "Nude Lace Cocktail Dress",
+    "price": 950,
+    "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop",
+    "description": "Intricate lace details on a soft nude base. A timeless piece for sophisticated events.",
+    "sizes": ["S", "M", "L", "XL"],
+    "category": "Dresses"
+  },
+  {
+    "id": 4,
+    "name": "Emerald Green Satin Maxi",
+    "price": 1100,
+    "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=800&auto=format&fit=crop",
+    "description": "Flowing satin maxi dress in a stunning emerald shade. Command attention in every room.",
+    "sizes": ["M", "L"],
+    "category": "Gowns"
+  }
+]

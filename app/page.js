@@ -1,66 +1,75 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import ProductCard from "@/components/ProductCard";
+import Footer from "@/components/Footer";
+import { getProducts } from "@/lib/data";
 import styles from "./page.module.css";
+import Link from "next/link";
+import Button from "@/components/Button";
 
 export default function Home() {
+  const allProducts = getProducts();
+  const featuredProducts = allProducts.slice(0, 4);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <Navbar />
+      <Hero />
+
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <h2 className={styles.heading}>Featured Collection</h2>
+          <div className={styles.grid}>
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+          <div className={styles.centerBtn}>
+            <Button variant="outline" href="/shop">View All Collection</Button>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className={`${styles.section} ${styles.bgAlt}`}>
+        <div className={styles.container}>
+          <h2 className={styles.heading}>Why Choose LEWISH?</h2>
+          <div className={styles.features}>
+            <div className={styles.feature}>
+              <div className={styles.icon}>✨</div>
+              <h3>Premium Quality</h3>
+              <p>Hand-picked fabrics ensuring luxury and comfort.</p>
+            </div>
+            <div className={styles.feature}>
+              <div className={styles.icon}>🚚</div>
+              <h3>UAE-Wide Delivery</h3>
+              <p>Fast and reliable shipping to your doorstep.</p>
+            </div>
+            <div className={styles.feature}>
+              <div className={styles.icon}>💎</div>
+              <h3>Elegant Designs</h3>
+              <p>Styles that make you stand out on every occasion.</p>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <h2 className={styles.heading}>Testimonials</h2>
+          <div className={styles.testimonials}>
+            <div className={styles.testimonial}>
+              <p>"Absolutely stunning! The dress fit perfectly and the fabric felt so expensive. Highly recommend LEWISH."</p>
+              <span>- Sarah A., Dubai</span>
+            </div>
+             <div className={styles.testimonial}>
+              <p>"Fast delivery and beautiful packaging. I felt like a queen wearing my new gown."</p>
+              <span>- Fatima R., Abu Dhabi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
   );
 }
