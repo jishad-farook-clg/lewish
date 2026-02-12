@@ -1,16 +1,10 @@
 .card {
     display: block;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    background: transparent;
+    /* Cleaner look without card background */
     text-decoration: none;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .imageWrapper {
@@ -19,31 +13,74 @@
     aspect-ratio: 3/4;
     overflow: hidden;
     background-color: #f0f0f0;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    /* Slightly softer corners */
 }
 
 .image {
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.card:hover .image {
+.mainImage {
+    opacity: 1;
+    z-index: 1;
+}
+
+.hoverImage {
+    opacity: 0;
+    z-index: 2;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.card:hover .mainImage {
+    opacity: 0;
+}
+
+.card:hover .hoverImage {
+    opacity: 1;
     transform: scale(1.05);
+    /* Subtle zoom */
 }
 
 .info {
-    padding: 1.2rem;
-    text-align: center;
+    text-align: left;
+    /* More editorial look */
+    padding: 0 0.5rem;
 }
 
 .name {
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: var(--color-text-heading);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    font-weight: 400;
+    /* Lighter weight for elegance */
+    color: var(--color-text-body);
+    font-family: var(--font-poppins);
+    letter-spacing: 0.3px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 .price {
-    color: var(--color-secondary);
-    font-weight: 600;
+    color: var(--color-primary);
+    font-weight: 500;
     font-size: 1rem;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 3;
+    font-family: var(--font-poppins);
 }
