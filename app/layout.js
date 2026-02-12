@@ -17,6 +17,11 @@ const poppins = Poppins({
 export const metadata = {
   title: "LEWISH - Elegant Fashion",
   description: "Luxury dress store in UAE",
+  icons: {
+    icon: "/logo.jpg",
+    shortcut: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({ children }) {
